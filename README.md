@@ -1,1 +1,0 @@
-# yhoshiino.github.io
