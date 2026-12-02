@@ -3,61 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prénom Nom – Portfolio</title>
-<meta name="description" content="Portfolio de Prénom Nom, développeur. Projets, compétences et contact.">
+<title>Nicolas Peygourdi – Programmeur gameplay</title>
+<meta name="description" content="Portfolio de Nicolas Peygourdi, étudiant en programmation gameplay à Gaming Campus. Recherche une alternance de 2 ans dès septembre 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #eef1f5;
-    --surface: #ffffff;
-    --ink: #172033;
-    --muted: #55607a;
-    --line: #cfd6e2;
-    --accent: #2a44d4;
-    --accent-ink: #ffffff;
-    --grid: rgba(42, 68, 212, .07);
+    --bg: #eef1f5; --surface: #ffffff; --ink: #172033; --muted: #55607a;
+    --line: #cfd6e2; --accent: #2a44d4; --accent-ink: #ffffff; --grid: rgba(42,68,212,.07);
     --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
     --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #10141f;
-      --surface: #171d2c;
-      --ink: #e8ecf5;
-      --muted: #9aa5bf;
-      --line: #2b3550;
-      --accent: #8ea0ff;
-      --accent-ink: #10141f;
-      --grid: rgba(142, 160, 255, .07);
+    :root {
+      --bg: #10141f; --surface: #171d2c; --ink: #e8ecf5; --muted: #9aa5bf;
+      --line: #2b3550; --accent: #8ea0ff; --accent-ink: #10141f; --grid: rgba(142,160,255,.07);
     }
   }
-
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
   body {
-    margin: 0;
-    font-family: var(--body);
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    color: var(--ink);
-    background-color: var(--bg);
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    margin: 0; font-family: var(--body); font-size: 1.0625rem; line-height: 1.65;
+    color: var(--ink); background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 32px 32px;
   }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
 
-  /* En-tête */
   header.top {
     position: sticky; top: 0; z-index: 10;
     background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
   }
   header.top .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 3.5rem; gap: 1rem; }
   .logo { font-family: var(--display); font-weight: 800; text-decoration: none; }
@@ -65,34 +44,26 @@
   nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
   nav a:hover { color: var(--accent); }
 
-  /* Accueil */
   .hero { padding: clamp(4rem, 12vw, 8rem) 0 clamp(3rem, 8vw, 5rem); }
   .hero h1 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(3rem, 11vw, 7.5rem);
-    line-height: .95;
-    letter-spacing: -.035em;
-    margin: 0 0 1.5rem;
+    font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 11vw, 7.5rem);
+    line-height: .95; letter-spacing: -.035em; margin: 0 0 1.5rem;
   }
-  .hero p { max-width: 36rem; font-size: 1.25rem; color: var(--muted); margin: 0 0 2rem; }
+  .hero .role { font-family: var(--display); font-weight: 500; font-size: clamp(1.2rem, 3vw, 1.6rem); margin: 0 0 .75rem; }
+  .hero p { max-width: 38rem; color: var(--muted); margin: 0 0 1.5rem; }
+  .avail {
+    display: inline-block; padding: .5rem 1rem; margin-bottom: 2rem;
+    background: var(--surface); border: 1.5px solid var(--accent); border-radius: 8px; font-weight: 500;
+  }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-  .btn {
-    display: inline-block; padding: .7rem 1.25rem; border-radius: 8px;
-    border: 1.5px solid var(--ink); text-decoration: none; font-weight: 500;
-  }
+  .btn { display: inline-block; padding: .7rem 1.25rem; border-radius: 8px; border: 1.5px solid var(--ink); text-decoration: none; font-weight: 500; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .btn:hover { transform: translateY(-1px); }
 
-  /* Sections */
   section { padding: clamp(2.5rem, 7vw, 4.5rem) 0; border-top: 1px solid var(--line); }
   h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -.02em; margin: 0 0 2rem; }
 
-  /* Projets */
-  .project {
-    display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.5rem 2.5rem;
-    padding: 1.75rem 0; border-bottom: 1px solid var(--line);
-  }
+  .project { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem 2.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
   .project:first-of-type { padding-top: 0; }
   .project h3 { font-family: var(--display); font-size: 1.5rem; margin: 0 0 .25rem; }
   .project .meta { color: var(--muted); font-size: .95rem; margin: 0; }
@@ -102,14 +73,21 @@
   .links { display: flex; gap: 1.25rem; font-weight: 500; }
   .links a { color: var(--accent); }
 
-  /* À propos */
-  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; }
-  .about p { margin: 0 0 1rem; max-width: 60ch; }
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 2rem 1.75rem; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -7px; top: .55rem; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--accent);
+  }
+  .timeline h3 { font-family: var(--display); font-size: 1.25rem; margin: 0; }
+  .timeline .meta { color: var(--muted); font-size: .95rem; margin: 0 0 .5rem; }
+  .timeline p { margin: 0; max-width: 60ch; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
   .skills { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.5rem; }
   .skills h3 { font-family: var(--display); margin: 0 0 .75rem; font-size: 1.1rem; }
   .skills ul { margin: 0; padding-left: 1.1rem; }
 
-  /* Contact */
   .contact p { max-width: 50ch; margin: 0 0 1.5rem; }
   .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
   .contact-list a { color: var(--accent); font-weight: 500; }
@@ -117,7 +95,7 @@
   footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
 
   @media (max-width: 720px) {
-    .project, .about { grid-template-columns: 1fr; gap: 1rem; }
+    .project { grid-template-columns: 1fr; gap: 1rem; }
     nav ul { gap: 1rem; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -130,11 +108,12 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#accueil">Prénom Nom</a>
+    <a class="logo" href="#accueil">Nicolas Peygourdi</a>
     <nav aria-label="Navigation principale">
       <ul>
         <li><a href="#projets">Projets</a></li>
-        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#competences">Compétences</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -143,10 +122,14 @@
 
 <main id="accueil">
   <div class="wrap hero">
-    <h1>Prénom<br>Nom</h1>
-    <p>Développeur en formation. Je construis des projets en C++ et en jeu vidéo. Remplace cette phrase par ta propre présentation.</p>
+    <h1>Nicolas<br>Peygourdi</h1>
+    <p class="role">Programmeur gameplay</p>
+    <p>Étudiant en 3<sup>e</sup> année à Gaming Campus, passionné par les systèmes de gameplay, les moteurs de jeu et l’optimisation bas niveau.</p>
+    <div class="avail">Recherche une alternance de 2 ans dès septembre 2027</div>
     <div class="actions">
       <a class="btn primary" href="#projets">Voir mes projets</a>
+      <!-- À FAIRE : dépose ton CV à la racine du dépôt sous le nom cv.pdf -->
+      <a class="btn" href="cv.pdf">Télécharger mon CV</a>
       <a class="btn" href="#contact">Me contacter</a>
     </div>
   </div>
@@ -155,87 +138,111 @@
     <div class="wrap">
       <h2>Projets</h2>
 
-      <!-- Copie ce bloc <article> pour ajouter un projet -->
+      <!-- À FAIRE : remplace les liens GitHub par les URLs exactes de chaque dépôt -->
       <article class="project">
         <div>
-          <h3>Nom du projet 1</h3>
-          <p class="meta">2026 · Projet d’école</p>
+          <h3>Moteur3D</h3>
+          <p class="meta">Moteur 3D sur mesure · En cours</p>
         </div>
         <div>
-          <p>Décris en deux phrases ce que fait le projet, ton rôle et ce que tu as appris.</p>
-          <ul class="tags"><li>C++</li><li>CMake</li><li>SDL3</li></ul>
-          <div class="links">
-            <a href="https://github.com/ton-pseudo/projet-1">Code source</a>
-            <a href="#">Démo</a>
-          </div>
+          <p>Pipeline de rendu et de mathématiques écrit à la main : vectorisation SIMD, transformations matricielles et tests unitaires.</p>
+          <ul class="tags"><li>C++</li><li>C</li><li>SDL</li><li>CMake</li><li>SIMD</li></ul>
+          <div class="links"><a href="https://github.com/yhoshiino">Code source</a></div>
         </div>
       </article>
 
       <article class="project">
         <div>
-          <h3>Nom du projet 2</h3>
-          <p class="meta">2026 · Game jam</p>
+          <h3>Divinities’ Shard</h3>
+          <p class="meta">Projet d’équipe · Avril 2026 · En cours</p>
         </div>
         <div>
-          <p>Un jeu réalisé en équipe ou en solo. Précise la durée, le moteur et ta contribution.</p>
-          <ul class="tags"><li>Unity</li><li>C#</li></ul>
-          <div class="links">
-            <a href="#">Jouer</a>
-            <a href="https://github.com/ton-pseudo/projet-2">Code source</a>
-          </div>
+          <p>Architecture du jeu et gameplay en équipe pluridisciplinaire : système d’inventaire, widgets d’interface pilotés par événements et spawner de créatures modulaire basé sur des Data Assets.</p>
+          <ul class="tags"><li>Unreal Engine 5.6</li><li>C++</li><li>Blueprints</li><li>UMG</li></ul>
+          <div class="links"><a href="https://github.com/yhoshiino">Code source</a></div>
         </div>
       </article>
 
       <article class="project">
         <div>
-          <h3>Nom du projet 3</h3>
-          <p class="meta">2025 · Projet personnel</p>
+          <h3>Arena Shooter</h3>
+          <p class="meta">Projet intensif · 4 semaines</p>
         </div>
         <div>
-          <p>Un outil, une bibliothèque ou un prototype dont tu es fier.</p>
-          <ul class="tags"><li>C++</li><li>Git</li></ul>
-          <div class="links">
-            <a href="https://github.com/ton-pseudo/projet-3">Code source</a>
-          </div>
+          <p>Comportement complet des ennemis : architectures d’IA avec Behavior Trees, Blackboards et AI Controllers. Participation à l’intégration et au polissage des systèmes annexes.</p>
+          <ul class="tags"><li>Unreal Engine 5.6</li><li>Behavior Trees</li><li>Blackboards</li><li>AI Controllers</li></ul>
+          <div class="links"><a href="https://github.com/yhoshiino">Code source</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>GameJam_Ghost</h3>
+          <p class="meta">Game jam · Production en équipe</p>
+        </div>
+        <div>
+          <p>Comportements des ennemis, logique de déplacement et mécaniques de gameplay principales.</p>
+          <ul class="tags"><li>Unreal Engine 5</li><li>Blueprints</li></ul>
+          <div class="links"><a href="https://github.com/yhoshiino">Code source</a></div>
         </div>
       </article>
     </div>
   </section>
 
-  <section id="a-propos">
-    <div class="wrap about">
-      <div>
-        <h2>À propos</h2>
-        <p>Présente-toi en quelques lignes : ta formation, ce qui te motive, le type de poste ou de stage que tu cherches.</p>
-        <p>Ajoute un détail personnel qui te distingue, c’est ce qu’on retient d’un portfolio.</p>
+  <section id="parcours">
+    <div class="wrap">
+      <h2>Parcours</h2>
+      <ul class="timeline">
+        <li>
+          <h3>Bachelor Développement informatique</h3>
+          <p class="meta">Gaming Campus, La Défense · Depuis 2025</p>
+          <p>Spécialisation en programmation gameplay : architecture de gameplay, systèmes d’IA, moteur 3D et outils sur mesure.</p>
+        </li>
+        <li>
+          <h3>Employé polyvalent, Relay (gare Montparnasse)</h3>
+          <p class="meta">CDD d’été · 2024, 2025 et 2026</p>
+          <p>Encaissement rapide lors des pics d’affluence, réception des livraisons, mise en rayon et accueil d’une clientèle internationale. Une expérience de gestion de la pression et de travail en équipe.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="competences">
+    <div class="wrap">
+      <h2>Compétences</h2>
+      <div class="skills-grid">
+        <div class="skills">
+          <h3>Langages</h3>
+          <ul><li>C++</li><li>C</li><li>C#</li><li>Blueprints</li><li>Python</li></ul>
+        </div>
+        <div class="skills">
+          <h3>Moteurs et outils</h3>
+          <ul><li>Unreal Engine 5</li><li>Unity</li><li>SDL</li><li>CMake</li><li>Git et GitHub</li><li>Visual Studio, VS Code</li></ul>
+        </div>
+        <div class="skills">
+          <h3>Gameplay et IA</h3>
+          <ul><li>Architecture de gameplay</li><li>Behavior Trees, Blackboards, AI Controllers</li><li>UI avec UMG</li><li>Mathématiques 3D</li></ul>
+        </div>
       </div>
-      <aside class="skills">
-        <h3>Compétences</h3>
-        <ul>
-          <li>C++ moderne</li>
-          <li>Programmation graphique</li>
-          <li>Unity / C#</li>
-          <li>Git et GitHub</li>
-        </ul>
-      </aside>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
       <h2>Contact</h2>
-      <p>Une opportunité, une question ou un projet à partager ? Écris-moi.</p>
+      <p>Je cherche une alternance dans un studio de jeu vidéo à partir de septembre 2027. Écris-moi pour échanger.</p>
       <ul class="contact-list">
-        <li><a href="mailto:ton.email@exemple.fr">ton.email@exemple.fr</a></li>
-        <li><a href="https://github.com/ton-pseudo">github.com/ton-pseudo</a></li>
-        <li><a href="https://www.linkedin.com/in/ton-profil">linkedin.com/in/ton-profil</a></li>
+        <li><a href="mailto:nicolas.peygourdi2@gmail.com">nicolas.peygourdi2@gmail.com</a></li>
+        <li><a href="https://github.com/yhoshiino">github.com/yhoshiino</a></li>
+        <!-- À FAIRE : remplace par l'URL exacte de ton profil LinkedIn -->
+        <li><a href="https://www.linkedin.com/in/ton-profil">LinkedIn</a></li>
       </ul>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Prénom Nom</div>
+  <div class="wrap">© 2026 Nicolas Peygourdi</div>
 </footer>
 
 </body>
