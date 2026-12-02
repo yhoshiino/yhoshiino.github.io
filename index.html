@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicolas Peygourdi – Programmeur gameplay</title>
-<meta name="description" content="Portfolio de Nicolas Peygourdi, étudiant en programmation gameplay à Gaming Campus. Recherche une alternance de 2 ans dès septembre 2027.">
+<title>Nicolas Peygourdi – Gameplay Programmer</title>
+<meta name="description" content="Portfolio of Nicolas Peygourdi, gameplay programming student at Gaming Campus. Looking for a 2-year apprenticeship starting September 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -108,120 +108,107 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#accueil">Nicolas Peygourdi</a>
-    <nav aria-label="Navigation principale">
+    <a class="logo" href="#home">Nicolas Peygourdi</a>
+    <nav aria-label="Main navigation">
       <ul>
-        <li><a href="#projets">Projets</a></li>
-        <li><a href="#parcours">Parcours</a></li>
-        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main id="accueil">
+<main id="home">
   <div class="wrap hero">
     <h1>Nicolas<br>Peygourdi</h1>
-    <p class="role">Programmeur gameplay</p>
-    <p>Étudiant en 3<sup>e</sup> année à Gaming Campus, passionné par les systèmes de gameplay, les moteurs de jeu et l’optimisation bas niveau.</p>
-    <div class="avail">Recherche une alternance de 2 ans dès septembre 2027</div>
+    <p class="role">Gameplay Programmer</p>
+    <p>3rd-year student at Gaming Campus, passionate about gameplay systems, game engines and low-level optimization.</p>
+    <div class="avail">Looking for a 2-year apprenticeship starting September 2027</div>
     <div class="actions">
-      <a class="btn primary" href="#projets">Voir mes projets</a>
-      <!-- À FAIRE : dépose ton CV à la racine du dépôt sous le nom cv.pdf -->
-      <a class="btn" href="cv.pdf">Télécharger mon CV</a>
-      <a class="btn" href="#contact">Me contacter</a>
+      <a class="btn primary" href="#projects">View my projects</a>
+      <!-- TODO: put your CV at the root of the repo as cv.pdf (English version if you have one) -->
+      <a class="btn" href="cv.pdf">Download my CV</a>
+      <a class="btn" href="#contact">Get in touch</a>
     </div>
   </div>
 
-  <section id="projets">
+  <section id="projects">
     <div class="wrap">
-      <h2>Projets</h2>
-
-      <!-- À FAIRE : remplace les liens GitHub par les URLs exactes de chaque dépôt -->
-      <article class="project">
-        <div>
-          <h3>Moteur3D</h3>
-          <p class="meta">Moteur 3D sur mesure · En cours</p>
-        </div>
-        <div>
-          <p>Pipeline de rendu et de mathématiques écrit à la main : vectorisation SIMD, transformations matricielles et tests unitaires.</p>
-          <ul class="tags"><li>C++</li><li>C</li><li>SDL</li><li>CMake</li><li>SIMD</li></ul>
-          <div class="links"><a href="https://github.com/yhoshiino">Code source</a></div>
-        </div>
-      </article>
+      <h2>Projects</h2>
 
       <article class="project">
         <div>
           <h3>Divinities’ Shard</h3>
-          <p class="meta">Projet d’équipe · Avril 2026 · En cours</p>
+          <p class="meta">Team project · April 2026 · Ongoing</p>
         </div>
         <div>
-          <p>Architecture du jeu et gameplay en équipe pluridisciplinaire : système d’inventaire, widgets d’interface pilotés par événements et spawner de créatures modulaire basé sur des Data Assets.</p>
+          <p>Game architecture and gameplay in a multidisciplinary team: inventory system, event-driven UI widgets and a modular creature spawner built on Data Assets.</p>
           <ul class="tags"><li>Unreal Engine 5.6</li><li>C++</li><li>Blueprints</li><li>UMG</li></ul>
-          <div class="links"><a href="https://github.com/yhoshiino">Code source</a></div>
+          <div class="links"><a href="https://github.com/Najimandroid/DivinitiesShards">Source code</a></div>
         </div>
       </article>
 
       <article class="project">
         <div>
-          <h3>Arena Shooter</h3>
-          <p class="meta">Projet intensif · 4 semaines</p>
+          <h3>KaboomMonsters</h3>
+          <p class="meta">Unity game jam · Team project</p>
         </div>
         <div>
-          <p>Comportement complet des ennemis : architectures d’IA avec Behavior Trees, Blackboards et AI Controllers. Participation à l’intégration et au polissage des systèmes annexes.</p>
-          <ul class="tags"><li>Unreal Engine 5.6</li><li>Behavior Trees</li><li>Blackboards</li><li>AI Controllers</li></ul>
-          <div class="links"><a href="https://github.com/yhoshiino">Code source</a></div>
+          <p>Vertical mobile game where you aim a cannon and bounce bullets to destroy monsters. I built the wave system.</p>
+          <ul class="tags"><li>Unity</li><li>C#</li></ul>
+          <div class="links"><a href="https://najimandroid.itch.io/kaboom-monsters">Play</a><a href="https://github.com/Najimandroid/KaboomMonsters">Source code</a></div>
         </div>
       </article>
 
       <article class="project">
         <div>
           <h3>GameJam_Ghost</h3>
-          <p class="meta">Game jam · Production en équipe</p>
+          <p class="meta">Game jam · Team production</p>
         </div>
         <div>
-          <p>Comportements des ennemis, logique de déplacement et mécaniques de gameplay principales.</p>
+          <p>Implemented enemy behaviors, movement logic and the core gameplay mechanics.</p>
           <ul class="tags"><li>Unreal Engine 5</li><li>Blueprints</li></ul>
-          <div class="links"><a href="https://github.com/yhoshiino">Code source</a></div>
+          <div class="links"><a href="https://github.com/dark-dylan-dev/GameJam_Ghost">Source code</a></div>
         </div>
       </article>
     </div>
   </section>
 
-  <section id="parcours">
+  <section id="background">
     <div class="wrap">
-      <h2>Parcours</h2>
+      <h2>Background</h2>
       <ul class="timeline">
         <li>
-          <h3>Bachelor Développement informatique</h3>
-          <p class="meta">Gaming Campus, La Défense · Depuis 2025</p>
-          <p>Spécialisation en programmation gameplay : architecture de gameplay, systèmes d’IA, moteur 3D et outils sur mesure.</p>
+          <h3>Bachelor in Software Development</h3>
+          <p class="meta">Gaming Campus, La Défense · Since 2025</p>
+          <p>Gameplay programming track: gameplay architecture, AI systems, custom 3D engine and tools.</p>
         </li>
         <li>
-          <h3>Employé polyvalent, Relay (gare Montparnasse)</h3>
-          <p class="meta">CDD d’été · 2024, 2025 et 2026</p>
-          <p>Encaissement rapide lors des pics d’affluence, réception des livraisons, mise en rayon et accueil d’une clientèle internationale. Une expérience de gestion de la pression et de travail en équipe.</p>
+          <h3>Sales Assistant, Relay (Gare Montparnasse)</h3>
+          <p class="meta">Summer jobs · 2024, 2025 and 2026</p>
+          <p>Fast checkout during peak hours, delivery handling, shelf stocking and customer service for an international clientele. Experience working under pressure and in a team.</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <section id="competences">
+  <section id="skills">
     <div class="wrap">
-      <h2>Compétences</h2>
+      <h2>Skills</h2>
       <div class="skills-grid">
         <div class="skills">
-          <h3>Langages</h3>
+          <h3>Languages</h3>
           <ul><li>C++</li><li>C</li><li>C#</li><li>Blueprints</li><li>Python</li></ul>
         </div>
         <div class="skills">
-          <h3>Moteurs et outils</h3>
-          <ul><li>Unreal Engine 5</li><li>Unity</li><li>SDL</li><li>CMake</li><li>Git et GitHub</li><li>Visual Studio, VS Code</li></ul>
+          <h3>Engines and tools</h3>
+          <ul><li>Unreal Engine 5</li><li>Unity</li><li>SDL</li><li>CMake</li><li>Git and GitHub</li><li>Visual Studio, VS Code</li></ul>
         </div>
         <div class="skills">
-          <h3>Gameplay et IA</h3>
-          <ul><li>Architecture de gameplay</li><li>Behavior Trees, Blackboards, AI Controllers</li><li>UI avec UMG</li><li>Mathématiques 3D</li></ul>
+          <h3>Gameplay and AI</h3>
+          <ul><li>Gameplay architecture</li><li>Behavior Trees, Blackboards, AI Controllers</li><li>UI with UMG</li><li>3D mathematics</li></ul>
         </div>
       </div>
     </div>
@@ -230,12 +217,11 @@
   <section id="contact" class="contact">
     <div class="wrap">
       <h2>Contact</h2>
-      <p>Je cherche une alternance dans un studio de jeu vidéo à partir de septembre 2027. Écris-moi pour échanger.</p>
+      <p>I’m looking for an apprenticeship in a video game studio starting September 2027. Feel free to reach out.</p>
       <ul class="contact-list">
         <li><a href="mailto:nicolas.peygourdi2@gmail.com">nicolas.peygourdi2@gmail.com</a></li>
         <li><a href="https://github.com/yhoshiino">github.com/yhoshiino</a></li>
-        <!-- À FAIRE : remplace par l'URL exacte de ton profil LinkedIn -->
-        <li><a href="https://www.linkedin.com/in/ton-profil">LinkedIn</a></li>
+        <li><a href="https://www.linkedin.com/in/nicolas-peygourdi/">linkedin.com/in/nicolas-peygourdi</a></li>
       </ul>
     </div>
   </section>
