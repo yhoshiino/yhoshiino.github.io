@@ -1,224 +1,476 @@
 <!DOCTYPE html>
+2
 <html lang="en">
+3
 <head>
+4
 <meta charset="utf-8">
+5
 <meta name="viewport" content="width=device-width, initial-scale=1">
+6
 <title>Nicolas Peygourdi – Engine/Game Programmer</title>
+7
 <meta name="description" content="Portfolio of Nicolas Peygourdi, Engine/Game programming student at Gaming Campus. Looking for a 2-year apprenticeship starting September 2027.">
+8
 <link rel="preconnect" href="https://fonts.googleapis.com">
+9
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+10
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+11
+
+
 <style>
+12
   :root { --red: #e60012; --black: #0a0a0a; --white: #fff; --mint: #5ff0c0; --display: Anton, Impact, "Arial Narrow", sans-serif; --serif: "Abril Fatface", Georgia, serif; --body: Barlow, "Segoe UI", system-ui, sans-serif; }
+13
   * { box-sizing: border-box; }
+14
   body { margin: 0; min-height: 100vh; background: var(--black); color: var(--white); font-family: var(--body); font-weight: 500; font-size: 1.1rem; line-height: 1.6; overflow-x: hidden;
+15
     background-image: radial-gradient(rgba(230,0,18,.25) 1.5px, transparent 1.5px); background-size: 16px 16px; }
+16
   a { color: inherit; }
+17
   :focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+18
   h1, h2, h3 { margin: 0; font-weight: 400; }
+19
 
+20
   /* Ransom-note lettering */
+21
   .rn { display: inline-block; font-family: var(--display); text-transform: uppercase; line-height: 1.1; }
+22
   .rn .w { display: inline-block; white-space: nowrap; margin: 0 .35em .15em 0; }
+23
   .rn .w span { display: inline-block; padding: .02em .13em; margin: 0 .02em; }
+24
   .rn .w span:nth-child(4n+1) { background: var(--white); color: var(--black); transform: rotate(-4deg); }
+25
   .rn .w span:nth-child(4n+2) { background: var(--black); color: var(--white); border: 2px solid var(--white); font-family: var(--serif); transform: rotate(3deg) translateY(2px); }
+26
   .rn .w span:nth-child(4n+3) { background: var(--red); color: var(--white); transform: rotate(-2deg) translateY(-3px); }
+27
   .rn .w span:nth-child(4n) { background: var(--white); color: var(--red); font-family: var(--serif); transform: rotate(5deg); }
+28
   .rn .w span:nth-child(5n) { transform: rotate(-6deg) scale(1.1); }
+29
 
+30
   /* Page */
+31
   .top { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2rem; padding: 1.5rem clamp(1rem, 5vw, 4rem) 0; }
+32
   h1.rn { font-size: clamp(2rem, 7.5vw, 5rem); transform: rotate(-2.5deg); }
+33
   .role { background: var(--white); color: var(--black); font-family: var(--display); text-transform: uppercase; padding: .1rem 1rem; font-size: clamp(1rem, 2.4vw, 1.5rem); transform: skew(-12deg); margin-bottom: .6rem; }
+34
 
+35
   .stage { position: relative; display: grid; grid-template-columns: minmax(250px, 36%) 1fr; gap: 1rem clamp(1rem, 4vw, 3rem); padding: 1.5rem clamp(1rem, 5vw, 4rem) 4rem; min-height: 80vh; }
+36
   .stage::before { content: ""; position: absolute; z-index: 0; left: 0; top: 2%; width: 58%; height: 92%; background: var(--red); clip-path: polygon(0 18%, 66% 0, 100% 34%, 62% 100%, 18% 86%); }
+37
   .stage::after { content: ""; position: absolute; z-index: 0; right: 0; top: 0; width: 66%; height: 100%; opacity: .55;
+38
     background: repeating-conic-gradient(from 0deg at 60% 50%, var(--white) 0 7deg, var(--black) 7deg 14deg); clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+39
 
+40
   /* Menu */
+41
   .menu { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; padding-top: 1rem; align-self: start; position: sticky; top: 1rem; }
+42
   .item { all: unset; cursor: pointer; font-size: clamp(1.3rem, 3vw, 2.1rem); transition: transform .15s; position: relative; }
+43
   .item:nth-child(1) { margin-left: 1.4rem; } .item:nth-child(2) { margin-left: 2.6rem; } .item:nth-child(3) { margin-left: .8rem; }
+44
   .item:nth-child(4) { margin-left: 2.2rem; } .item:nth-child(5) { margin-left: 1.2rem; }
+45
   .item:hover, .item:focus-visible { transform: scale(1.12) rotate(-2deg); }
+46
   .item:focus-visible { outline: 3px solid var(--mint); outline-offset: 6px; }
+47
   .item[aria-selected="true"] { transform: scale(1.3) translateX(.9rem) rotate(-3deg); filter: drop-shadow(5px 4px 0 var(--mint)); }
+48
   .item[aria-selected="true"]::before { content: ""; position: absolute; left: -1.7rem; top: 50%; margin-top: -.55rem; border: .55rem solid transparent; border-left: .9rem solid var(--mint); }
+49
 
+50
   /* Panel */
+51
   .panel { position: relative; z-index: 2; background: var(--black); border: 4px solid var(--white); box-shadow: 10px 10px 0 var(--red); padding: clamp(1.2rem, 3vw, 2rem); transform: rotate(.6deg); min-width: 0; animation: pop .3s ease-out; }
+52
   @keyframes pop { from { opacity: 0; transform: translateX(30px) rotate(3deg); } }
+53
   .panel h2.rn { font-size: clamp(1.8rem, 4.5vw, 3rem); margin-bottom: 1.2rem; }
+54
   .panel p { margin: 0 0 1rem; max-width: 60ch; }
+55
+
+56
+  .profile-grid { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 2.5rem; align-items: start; }
+57
+  .photo { position: relative; width: clamp(200px, 24vw, 280px); margin: .5rem 1rem 1rem 0; transform: rotate(3deg); }
+58
+  .photo::before { content: ""; position: absolute; inset: -14px -14px 14px 14px; background: var(--red); clip-path: polygon(6% 0, 100% 6%, 94% 100%, 0 92%); }
+59
+  .photo img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border: 5px solid var(--white); background: var(--white);
+60
+    filter: grayscale(1) contrast(1.25); clip-path: polygon(0 0, 100% 4%, 96% 100%, 4% 96%); }
+61
+  @media (hover: hover) { .photo img { transition: filter .3s; } .photo:hover img { filter: none; } }
+62
   .badge { display: inline-block; background: var(--red); padding: .2rem 1rem; font-weight: 600; transform: skew(-12deg); margin-bottom: 1.2rem; }
+63
   .chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0 0 1.4rem; }
+64
   .chips li { background: var(--white); color: var(--black); font-weight: 600; padding: 0 .8rem; transform: skew(-10deg); }
+65
   .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+66
   .btn { all: unset; cursor: pointer; display: inline-block; padding: .4rem 1.3rem; background: var(--white); color: var(--black); font-family: var(--display); text-transform: uppercase; transform: skew(-12deg); box-shadow: 5px 5px 0 var(--red); transition: transform .15s; }
+67
   .btn:hover, .btn:focus-visible { background: var(--red); color: var(--white); box-shadow: 5px 5px 0 var(--white); transform: skew(-12deg) scale(1.06); }
+68
 
+69
   .card { background: var(--white); color: var(--black); border-left: 10px solid var(--red); padding: 1rem 1.3rem; margin-bottom: 1.4rem; transform: rotate(-.8deg); }
+70
   .card:nth-child(even) { transform: rotate(.8deg); }
+71
   .card h3 { font-family: var(--display); text-transform: uppercase; font-size: 1.6rem; line-height: 1.1; }
+72
   .meta { margin: 0 0 .5rem !important; font-weight: 600; color: #444; font-size: .95rem; }
+73
   .card p { margin-bottom: .6rem; }
+74
   .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0 0 .7rem; }
+75
   .tags li { background: var(--black); color: var(--white); padding: 0 .6rem; font-size: .9rem; font-weight: 600; transform: skew(-10deg); }
+76
   .links { display: flex; gap: 1.2rem; font-family: var(--display); text-transform: uppercase; }
+77
   .links a { color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+78
   .links a:hover { color: var(--black); }
+79
 
+80
   .entry { background: #1a1a1a; border-left: 10px solid var(--white); padding: 1rem 1.3rem; margin-bottom: 1.2rem; }
+81
   .entry:first-of-type { border-left-color: var(--red); }
+82
   .entry h3 { font-family: var(--display); text-transform: uppercase; font-size: 1.4rem; }
+83
   .entry .meta { color: var(--mint); }
+84
   .entry p:last-child { margin-bottom: 0; }
+85
 
+86
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem; }
+87
   .skills h3 { display: inline-block; background: var(--red); font-family: var(--display); text-transform: uppercase; font-size: 1.3rem; padding: 0 .7rem; transform: skew(-12deg); margin-bottom: .7rem; }
+88
   .skills ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+89
   .skills li { background: #1a1a1a; border-left: 6px solid var(--white); padding: .1rem .8rem; }
+90
 
+91
   .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+92
   .contact-list a { display: block; padding: .4rem 1.2rem; background: var(--white); color: var(--black); font-family: var(--display); font-size: 1.25rem; text-decoration: none; transform: skew(-10deg); box-shadow: 6px 6px 0 var(--red); overflow-wrap: anywhere; }
+93
   .contact-list a:hover, .contact-list a:focus-visible { background: var(--red); color: var(--white); box-shadow: 6px 6px 0 var(--white); }
+94
 
+95
   footer { position: relative; z-index: 2; padding: 1.5rem clamp(1rem, 5vw, 4rem) 2.5rem; border-top: 4px solid var(--red); font-family: var(--display); text-transform: uppercase; letter-spacing: .05em; }
+96
 
+97
   @media (max-width: 820px) {
+98
     .stage { grid-template-columns: 1fr; }
+99
     .stage::before { width: 100%; height: 340px; } .stage::after { width: 100%; opacity: .3; }
+100
     .menu { position: static; }
+101
     .panel { transform: none; }
+102
+    .profile-grid { grid-template-columns: 1fr; }
+103
+    .photo { justify-self: center; width: min(70%, 260px); margin-top: 1.5rem; }
+104
   }
+105
   @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+106
 </style>
+107
 </head>
+108
 <body>
+109
 
+110
 <header class="top">
+111
   <h1 class="rn" data-t="Nicolas Peygourdi"></h1>
+112
   <div class="role">Engine/Gameplay Programmer</div>
+113
 </header>
+114
 
+115
 <main class="stage">
+116
   <div class="menu" role="tablist" aria-label="Sections" aria-orientation="vertical">
+117
     <button class="item" role="tab" id="tab-profile" aria-controls="panel-profile"><span class="rn" data-t="Profile"></span></button>
+118
     <button class="item" role="tab" id="tab-projects" aria-controls="panel-projects"><span class="rn" data-t="Projects"></span></button>
+119
     <button class="item" role="tab" id="tab-background" aria-controls="panel-background"><span class="rn" data-t="Background"></span></button>
+120
     <button class="item" role="tab" id="tab-skills" aria-controls="panel-skills"><span class="rn" data-t="Skills"></span></button>
+121
     <button class="item" role="tab" id="tab-contact" aria-controls="panel-contact"><span class="rn" data-t="Contact"></span></button>
+122
   </div>
+123
 
+124
   <div class="panel" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile">
+125
     <h2 class="rn" data-t="Profile"></h2>
+126
+    <div class="profile-grid">
+127
+    <div class="profile-text">
+128
     <p>Hi, I’m Nicolas, a 3rd-year engine programming student at Gaming Campus, passionate about gameplay systems, game engines and low-level optimization.</p>
+129
     <ul class="chips"><li>Gameplay architecture</li><li>AI systems</li><li>Custom 3D engine and tools</li></ul>
+130
     <div class="badge">Looking for a 2-year apprenticeship · September 2027</div>
+131
     <div class="actions">
+132
       <button class="btn" data-go="projects">View my projects</button>
-      <!-- TODO: put your CV at the root of the repo as cv.pdf -->
+133
       <a class="btn" href="cv.pdf">Download my CV</a>
+134
       <button class="btn" data-go="contact">Get in touch</button>
+135
     </div>
+136
+    </div>
+137
+    <div class="photo"><img src="32_PEYGOURDI_Nicolas_03.jpg" alt="Photo of Nicolas Peygourdi" width="400" height="500"></div>
+138
+    </div>
+139
   </div>
+140
 
+141
   <div class="panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" hidden>
+142
     <h2 class="rn" data-t="Projects"></h2>
+143
     <article class="card">
+144
       <h3>Divinities’ Shard</h3>
+145
       <p class="meta">Team project · April 2026 · Ongoing</p>
+146
       <p>Game architecture and gameplay in a multidisciplinary team: inventory system, event-driven UI widgets and a modular creature spawner built on Data Assets.</p>
+147
       <ul class="tags"><li>Unreal Engine 5.6</li><li>C++</li><li>Blueprints</li><li>UMG</li></ul>
+148
       <div class="links"><a href="https://github.com/Najimandroid/DivinitiesShards">Source code</a></div>
+149
     </article>
+150
     <article class="card">
+151
       <h3>KaboomMonsters</h3>
+152
       <p class="meta">Unity game jam · Team project</p>
+153
       <p>Vertical mobile game where you aim a cannon and bounce bullets to destroy monsters. I built the wave system.</p>
+154
       <ul class="tags"><li>Unity</li><li>C#</li></ul>
+155
       <div class="links"><a href="https://najimandroid.itch.io/kaboom-monsters">Play</a><a href="https://github.com/Najimandroid/KaboomMonsters">Source code</a></div>
+156
     </article>
+157
     <article class="card">
+158
       <h3>Haunted Souls</h3>
+159
       <p class="meta">Game jam · Team production</p>
+160
       <p>Implemented enemy behaviors, movement logic and the core gameplay mechanics.</p>
+161
       <ul class="tags"><li>Unreal Engine 5</li><li>Blueprints</li></ul>
+162
       <div class="links"><a href="https://github.com/dark-dylan-dev/GameJam_Ghost">Source code</a></div>
+163
     </article>
+164
   </div>
+165
 
+166
   <div class="panel" role="tabpanel" id="panel-background" aria-labelledby="tab-background" hidden>
+167
     <h2 class="rn" data-t="Background"></h2>
+168
     <article class="entry">
+169
       <h3>Bachelor in Software Development</h3>
+170
       <p class="meta">Gaming Campus, La Défense · Since 2025</p>
+171
       <p>Gameplay programming track: gameplay architecture, AI systems, custom 3D engine and tools.</p>
+172
     </article>
+173
     <article class="entry">
+174
       <h3>Sales Assistant, Relay (Gare Montparnasse)</h3>
+175
       <p class="meta">Summer jobs · 2024, 2025 and 2026</p>
+176
       <p>Fast checkout during peak hours, delivery handling, shelf stocking and customer service for an international clientele. Experience working under pressure and in a team.</p>
+177
     </article>
+178
   </div>
+179
 
+180
   <div class="panel" role="tabpanel" id="panel-skills" aria-labelledby="tab-skills" hidden>
+181
     <h2 class="rn" data-t="Skills"></h2>
+182
     <div class="skills">
+183
       <div><h3>Languages</h3><ul><li>C++</li><li>C</li><li>C#</li><li>Blueprints</li><li>Python</li></ul></div>
+184
       <div><h3>Engines and tools</h3><ul><li>Unreal Engine 5</li><li>Unity</li><li>SDL</li><li>CMake</li><li>Git and GitHub</li><li>Visual Studio, VS Code</li></ul></div>
+185
       <div><h3>Gameplay and AI</h3><ul><li>Gameplay architecture</li><li>Behavior Trees, Blackboards, AI Controllers</li><li>UI with UMG</li><li>3D mathematics</li></ul></div>
+186
     </div>
+187
   </div>
+188
 
+189
   <div class="panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+190
     <h2 class="rn" data-t="Contact"></h2>
+191
     <p>I’m looking for an apprenticeship in a video game studio starting September 2027. Feel free to reach out.</p>
+192
     <ul class="contact-list">
+193
       <li><a href="mailto:nicolas.peygourdi2@gmail.com">nicolas.peygourdi2@gmail.com</a></li>
+194
       <li><a href="https://github.com/yhoshiino">GitHub · yhoshiino</a></li>
+195
       <li><a href="https://www.linkedin.com/in/nicolas-peygourdi/">LinkedIn · Nicolas Peygourdi</a></li>
+196
     </ul>
+197
   </div>
+198
 </main>
+199
 
+200
 <footer>© 2026 Nicolas Peygourdi</footer>
+201
 
+202
 <script>
+203
   // Ransom-note lettering
+204
   document.querySelectorAll('.rn').forEach(el => {
+205
     const t = el.dataset.t;
+206
     el.setAttribute('aria-label', t);
+207
     for (const word of t.split(' ')) {
+208
       const w = document.createElement('span');
+209
       w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+210
       for (const c of word) { const s = document.createElement('span'); s.textContent = c; w.appendChild(s); }
+211
       el.appendChild(w);
+212
     }
+213
   });
+214
 
+215
   // Section menu
+216
   const tabs = [...document.querySelectorAll('.item')];
+217
   const ids = tabs.map(t => t.id.replace('tab-', ''));
+218
   function show(id, focus) {
+219
     if (!ids.includes(id)) id = 'profile';
+220
     tabs.forEach(t => { const on = t.id === 'tab-' + id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+221
     document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== 'panel-' + id; });
+222
     if (focus) document.getElementById('tab-' + id).focus();
+223
     if (matchMedia('(max-width: 820px)').matches && focus !== undefined) document.getElementById('panel-' + id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+224
   }
+225
   tabs.forEach((t, i) => {
+226
     t.addEventListener('click', () => { show(ids[i], false); history.replaceState(null, '', '#' + ids[i]); });
+227
     t.addEventListener('keydown', e => {
+228
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+229
       if (d) { e.preventDefault(); const j = (i + d + ids.length) % ids.length; show(ids[j], true); history.replaceState(null, '', '#' + ids[j]); }
+230
     });
+231
   });
+232
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { show(b.dataset.go, false); history.replaceState(null, '', '#' + b.dataset.go); }));
+233
   addEventListener('hashchange', () => show(location.hash.slice(1)));
+234
   show(location.hash.slice(1));
+235
 </script>
+236
 </body>
+237
 </html>
+238
