@@ -73,9 +73,19 @@
   .card p { margin-bottom: .6rem; }
   .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0 0 .7rem; }
   .tags li { background: var(--black); color: var(--white); padding: 0 .6rem; font-size: .9rem; font-weight: 600; transform: skew(-10deg); }
-  .links { display: flex; gap: 1.2rem; font-family: var(--display); text-transform: uppercase; }
-  .links a { color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 4px; }
-  .links a:hover { color: var(--black); }
+
+  .card-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .4rem; }
+  .card .btn { background: var(--black); color: var(--white); font-size: 1.15rem; padding: .5rem 1.6rem; box-shadow: 5px 5px 0 var(--red); }
+  .card .btn:hover, .card .btn:focus-visible { background: var(--red); box-shadow: 5px 5px 0 var(--black); }
+  .card .btn.alt { background: var(--white); color: var(--black); border: 3px solid var(--black); box-shadow: 5px 5px 0 var(--black); }
+  .card .btn.alt:hover, .card .btn.alt:focus-visible, .card .btn.alt[aria-expanded="true"] { background: var(--red); color: var(--white); border-color: var(--red); }
+  .card :focus-visible { outline-color: var(--red); }
+  .details { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s ease, visibility .35s; }
+  .card.open .details { grid-template-rows: 1fr; visibility: visible; }
+  .details-inner { overflow: hidden; min-height: 0; }
+  .details-inner > :first-child { margin-top: 1.2rem; padding-top: 1rem; border-top: 3px dashed var(--black); }
+  .media { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: .5rem 0 .3rem; }
+  .media video { width: 100%; aspect-ratio: 16 / 9; background: var(--black); border: 3px solid var(--black); }
 
   .entry { background: #1a1a1a; border-left: 10px solid var(--white); padding: 1rem 1.3rem; margin-bottom: 1.2rem; }
   .entry:first-of-type { border-left-color: var(--red); }
@@ -142,24 +152,51 @@
     <h2 class="rn" data-t="Projects"></h2>
     <article class="card">
       <h3>Divinities’ Shard</h3>
-      <p class="meta">Team project · April 2026 · Ongoing</p>
-      <p>Game architecture and gameplay in a multidisciplinary team: inventory system, event-driven UI widgets and a modular creature spawner built on Data Assets.</p>
       <ul class="tags"><li>Unreal Engine 5.6</li><li>C++</li><li>Blueprints</li><li>UMG</li></ul>
-      <div class="links"><a href="https://github.com/Najimandroid/DivinitiesShards">Source code</a></div>
+      <div class="card-actions">
+        <a class="btn" href="https://github.com/Najimandroid/DivinitiesShards">Source code</a>
+        <button class="btn alt" aria-expanded="false" aria-controls="details-divinities">Details</button>
+      </div>
+      <div class="details" id="details-divinities">
+        <div class="details-inner">
+          <p class="meta">Team project · April 2026 · Ongoing</p>
+          <p>Game architecture and gameplay in a multidisciplinary team: inventory system, event-driven UI widgets and a modular creature spawner built on Data Assets.</p>
+          <!-- Vidéos : dépose des .mp4 dans le dossier videos/ du dépôt avec ces noms. Une vidéo introuvable est masquée automatiquement. -->
+          <div class="media"><video src="videos/divinities-shard-1.mp4" controls playsinline preload="metadata"></video><video src="videos/divinities-shard-2.mp4" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
     </article>
     <article class="card">
       <h3>KaboomMonsters</h3>
-      <p class="meta">Unity game jam · Team project</p>
-      <p>Vertical mobile game where you aim a cannon and bounce bullets to destroy monsters. I built the wave system.</p>
       <ul class="tags"><li>Unity</li><li>C#</li></ul>
-      <div class="links"><a href="https://najimandroid.itch.io/kaboom-monsters">Play</a><a href="https://github.com/Najimandroid/KaboomMonsters">Source code</a></div>
+      <div class="card-actions">
+        <a class="btn" href="https://najimandroid.itch.io/kaboom-monsters">Play</a><a class="btn" href="https://github.com/Najimandroid/KaboomMonsters">Source code</a>
+        <button class="btn alt" aria-expanded="false" aria-controls="details-kaboom">Details</button>
+      </div>
+      <div class="details" id="details-kaboom">
+        <div class="details-inner">
+          <p class="meta">Unity game jam · Team project</p>
+          <p>Vertical mobile game where you aim a cannon and bounce bullets to destroy monsters. I built the wave system.</p>
+          <!-- Vidéos : dépose des .mp4 dans le dossier videos/ du dépôt avec ces noms. Une vidéo introuvable est masquée automatiquement. -->
+          <div class="media"><video src="videos/kaboom-monsters-1.mp4" controls playsinline preload="metadata"></video><video src="videos/kaboom-monsters-2.mp4" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
     </article>
     <article class="card">
       <h3>Haunted Souls</h3>
-      <p class="meta">Game jam · Team production</p>
-      <p>Implemented enemy behaviors, movement logic and the core gameplay mechanics.</p>
       <ul class="tags"><li>Unreal Engine 5</li><li>Blueprints</li></ul>
-      <div class="links"><a href="https://github.com/dark-dylan-dev/GameJam_Ghost">Source code</a></div>
+      <div class="card-actions">
+        <a class="btn" href="https://github.com/dark-dylan-dev/GameJam_Ghost">Source code</a>
+        <button class="btn alt" aria-expanded="false" aria-controls="details-haunted">Details</button>
+      </div>
+      <div class="details" id="details-haunted">
+        <div class="details-inner">
+          <p class="meta">Game jam · Team production</p>
+          <p>Implemented enemy behaviors, movement logic and the core gameplay mechanics.</p>
+          <!-- Vidéos : dépose des .mp4 dans le dossier videos/ du dépôt avec ces noms. Une vidéo introuvable est masquée automatiquement. -->
+          <div class="media"><video src="videos/haunted-souls-1.mp4" controls playsinline preload="metadata"></video><video src="videos/haunted-souls-2.mp4" controls playsinline preload="metadata"></video></div>
+        </div>
+      </div>
     </article>
   </div>
 
@@ -232,6 +269,15 @@
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { show(b.dataset.go, false); history.replaceState(null, '', '#' + b.dataset.go); }));
   addEventListener('hashchange', () => show(location.hash.slice(1)));
   show(location.hash.slice(1));
+  // Project details
+  document.querySelectorAll('.card .btn.alt').forEach(b => b.addEventListener('click', () => {
+    const open = b.closest('.card').classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+    b.textContent = open ? 'Hide details' : 'Details';
+  }));
+  document.querySelectorAll('.media').forEach(m => {
+    m.querySelectorAll('video').forEach(v => v.addEventListener('error', () => { v.remove(); if (!m.querySelector('video')) m.remove(); }));
+  });
 </script>
 </body>
 </html>
